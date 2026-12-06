@@ -7,7 +7,11 @@
 let mobile = screen.width <= 768;
 let scrollInterval = null;
 const pageNames = new Map();
-pageNames.set(document.getElementById('production-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'production');
+let hideProduction = true;
+if (document.getElementById('production-link')) {
+  pageNames.set(document.getElementById('production-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'production');
+  hideProduction = false;
+}
 pageNames.set(document.getElementById('service-providers-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'service-providers');
 pageNames.set(document.getElementById('pitches-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'pitches');
 pageNames.set(document.getElementById('info-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'info');
@@ -81,7 +85,7 @@ document.addEventListener("DOMContentLoaded", (event) => {
 // =====================================================================================================================================
 
 const index = document.getElementById('index-page');
-const production = document.getElementById('production-page');
+const production = hideProduction ? null : document.getElementById('production-page');
 const serviceProviders = document.getElementById('service-providers-page');
 const pitches = document.getElementById('pitches-page');
 const info = document.getElementById('info-page');
@@ -413,7 +417,7 @@ function closePage() {
   if (section == 'index') {
     document.getElementById('header').classList.remove('index-header');
     if (mobile) {
-      production.classList.add('flickity-ready');
+      if (production) production.classList.add('flickity-ready');
     } else {
       document.getElementById('index-cursor').classList.remove('active');
     }
@@ -462,7 +466,7 @@ function openPage(section) {
       document.getElementById('index-cursor').classList.add('active');
     } else {
       document.querySelector('#mobile-video').play();
-      production.classList.remove('flickity-ready');
+      if (production) production.classList.remove('flickity-ready');
     }
   }
   // if (section == 'info' && !mobile) {
@@ -521,7 +525,7 @@ for (let i = 0; i < pageLinks.length; i++) {
     let section = pageLink.id.slice(0, -5);
     console.log('clicked ' + section + ' link');
     if (pageLink.id == 'mobile-arrow') {
-       section = 'production';
+      section = hideProduction ? 'pitches' : 'production';
     } else if (pageLink.id == 'mobile-logo') {
       return;
     }
@@ -1367,7 +1371,9 @@ function scrollHandler() {
   let foundActivePage = false;
   let targetPage = null; // CHANGE: track which page should be active
 
-  [index, production, serviceProviders, pitches, info].forEach(page => {
+  let pages = [index, production, serviceProviders, pitches, info];
+  pages = pages.filter(item => item !== null);
+  pages.forEach(page => {
     var pageTop = page.offsetTop;
     if (page == index) pageTop = -100;
     const pageHeight = page.offsetHeight;
