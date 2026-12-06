@@ -12,6 +12,7 @@ if (document.getElementById('production-link')) {
   pageNames.set(document.getElementById('production-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'production');
   hideProduction = false;
 }
+console.log('hideProduction: ' + hideProduction);
 pageNames.set(document.getElementById('service-providers-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'service-providers');
 pageNames.set(document.getElementById('pitches-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'pitches');
 pageNames.set(document.getElementById('info-link').innerHTML.toLowerCase().replaceAll(' ', '-'), 'info');
