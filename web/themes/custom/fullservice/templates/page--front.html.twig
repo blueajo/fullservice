@@ -11,7 +11,6 @@
 {{ attach_library('fullservice/lazy-load') }}
 
 {# Load singleton nodes - these will be set in preprocess #}
-{% set metadata_node = metadata_node ?? null %}
 {% set video_collection = video_collection ?? null %}
 {% set info_node = info_node ?? null %}
 {% set pitches_node = pitches_node ?? null %}
@@ -42,10 +41,7 @@
   {% endif %}
   {# HEADER #}
   <div id="header">
-      <p><span class="paren">(</span>
-          {% if metadata_node and not metadata_node.field_hide_production_page.value %}
-            <a id="production-link" class="page-link">{{ header_node.field_production_title ? header_node.field_production_title.value : 'Production' }}</a><span id="production-text" class="nav-text">{% if header_node.field_production_blurb %} {{ header_node.field_production_blurb.value }}{% endif %}</span><span class="comma-span">, </span><span id="production-gap"></span>
-          {% endif %}
+      <p><span class="paren">(</span><a id="production-link" class="page-link">{{ header_node.field_production_title ? header_node.field_production_title.value : 'Production' }}</a><span id="production-text" class="nav-text">{% if header_node.field_production_blurb %} {{ header_node.field_production_blurb.value }}{% endif %}</span><span class="comma-span">, </span><span id="production-gap"></span>
           <a id="pitches-link" class="page-link">{{ header_node.field_pitches_title ? header_node.field_pitches_title.value : 'Pitches' }}</a><span id="pitches-text" class="nav-text">{% if header_node.field_pitches_blurb %} {{ header_node.field_pitches_blurb.value }}{% endif %}</span><span class="comma-span">, </span><span id="pitches-gap"></span>
           <a id="service-providers-link" class="page-link">{{ header_node.field_service_providers_title ? header_node.field_service_providers_title.value : 'Service Providers' }}</a><span id="service-providers-text" class="nav-text">{% if header_node.field_service_providers_blurb %} {{ header_node.field_service_providers_blurb.value }}{% endif %}</span><span class="comma-span">, </span><span id="service-providers-gap"></span>
           <a id="info-link" class="page-link">{{ header_node.field_info_title ? header_node.field_info_title.value : 'Info' }}</a><span id="info-text" class="nav-text">{% if header_node.field_info_blurb %}{{ header_node.field_info_blurb.value }}{% endif %}</span><span id="info-gap"></span><span><span class="paren">)</span></span>
@@ -225,15 +221,13 @@
   
 
   {# PRODUCTION PAGE #}
-  {% if metadata_node and not metadata_node.field_hide_production_page.value %}
-    <div id="production-page" class="page inactive">
-      <div id="left-arrow-area"></div>
-      <div id="right-arrow-area"></div>
-      <div id="center-area"></div>
-      
-      {{ page.production_gallery }}
-    </div>
-  {% endif %}
+  <div id="production-page" class="page inactive">
+    <div id="left-arrow-area"></div>
+    <div id="right-arrow-area"></div>
+    <div id="center-area"></div>
+    
+    {{ page.production_gallery }}
+  </div>
 
   {# PITCHES PAGE #}
   <div id="pitches-page" class="page inactive">

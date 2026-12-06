@@ -49,11 +49,6 @@ function fullservice_preprocess_html(array &$variables)
       }
       $variables['global_meta_title'] = $metadata_node->get('field_meta_title')->value ?? NULL;
     }
-
-    $variables['hide_production_page'] = FALSE;
-    if (!$metadata_node->get('field_hide_production')->isEmpty()) {
-      $variables['hide_production_page'] = $metadata_node->get('field_hide_production');
-    }
   }
 }
 
